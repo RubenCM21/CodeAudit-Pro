@@ -1,0 +1,7 @@
+/* v9: claridad de modalidades y propuestas verificables */
+.model-check-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:10px 0 16px}.model-provenance{background:#edf4ff;color:#173c66;border:1px solid #cdddf3;border-radius:10px;padding:10px 12px;font-size:.86rem}.corrected-code-view{display:block;width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;line-height:1.5;white-space:pre;overflow:auto;resize:vertical;background:#101b2d;color:#d8e9f8;border:1px solid #48617b;border-radius:12px;padding:16px;min-height:230px}.v9-corrections{border:1px solid #bad5d1!important;background:#f7fcfa}.v9-corrections h4{margin:6px 0 12px}.v9-corrections .mode-actions{margin-top:10px}@media(max-width:600px){.model-check-row>*{max-width:100%}}
+
+.evidence-ok{color:#187258;display:block;margin-top:6px}.evidence-uncertain{color:#995518;display:block;margin-top:6px}
+
+.hero{max-width:none}.hero p{max-width:860px}
+.architecture-figure img{width:100%;height:auto;object-fit:contain}.architecture-figure a{display:block;cursor:zoom-in}

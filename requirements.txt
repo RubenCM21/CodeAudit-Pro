@@ -1,6 +1,0 @@
-# CodeAudit Pro v10: no requiere dependencias Python instaladas con pip.
-# El motor Python se ejecuta en el navegador mediante Pyodide (WebAssembly),
-# descargado al iniciar la aplicación desde su CDN.
-# Para ejecutar la web localmente basta Python 3 (librería estándar) o cualquier
-# servidor HTTP estático; también puede usarse GitHub Pages.
-# Las APIs externas y Ollama son opcionales. No agregues claves API aquí.

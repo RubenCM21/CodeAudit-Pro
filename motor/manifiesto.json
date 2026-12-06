@@ -1,0 +1,42 @@
+{
+ "archivos": [
+  "codeaudit/datos/catalogo.py",
+  "codeaudit/datos/ejemplos_reglas.py",
+  "codeaudit/datos/fuentes.py",
+  "codeaudit/datos/modelo_estilo_java.json",
+  "codeaudit/datos/paquete.py",
+  "codeaudit/datos/reglas.json",
+  "codeaudit/infraestructura/serializado.py",
+  "codeaudit/infraestructura/sintaxis.py",
+  "codeaudit/modelos.py",
+  "codeaudit/negocio/correcciones.py",
+  "codeaudit/negocio/detector_ia.py",
+  "codeaudit/negocio/diferencias.py",
+  "codeaudit/negocio/lenguaje.py",
+  "codeaudit/negocio/metricas.py",
+  "codeaudit/negocio/modelo_estilo.py",
+  "codeaudit/negocio/optimizador.py",
+  "codeaudit/negocio/puntaje.py",
+  "codeaudit/negocio/reglas/base.py",
+  "codeaudit/negocio/reglas/diseno.py",
+  "codeaudit/negocio/reglas/errores.py",
+  "codeaudit/negocio/reglas/flujo.py",
+  "codeaudit/negocio/reglas/lenguajes.py",
+  "codeaudit/negocio/reglas/nulos.py",
+  "codeaudit/negocio/reglas/practicas.py",
+  "codeaudit/negocio/reglas/recursos.py",
+  "codeaudit/negocio/reglas/seguridad.py",
+  "codeaudit/negocio/servicio_auditoria.py",
+  "codeaudit/presentacion/api.py",
+  "codeaudit/presentacion/puente.py",
+  "codeaudit/presentacion/reportes.py"
+ ],
+ "paquetes": {
+  "codeaudit/__init__.py": "",
+  "codeaudit/datos/__init__.py": "",
+  "codeaudit/infraestructura/__init__.py": "",
+  "codeaudit/negocio/__init__.py": "",
+  "codeaudit/negocio/reglas/__init__.py": "\"\"\"Al importar el paquete se registran todas las reglas.\"\"\"\nfrom . import diseno, errores, flujo, lenguajes, nulos, practicas, recursos, seguridad  # noqa: F401\nfrom .base import REGLAS\n\n__all__ = [\"REGLAS\"]\n",
+  "codeaudit/presentacion/__init__.py": ""
+ }
+}

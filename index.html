@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a1022">
+  <meta name="description" content="CodeAudit Pro: indicios de autoría con IA, errores y malas prácticas en tu código, con evidencia, justificación y código optimizado. El análisis ocurre en tu navegador.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https: http://localhost:11434 http://127.0.0.1:11434; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CodeAudit Pro | Auditoría de código basada en evidencias</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/componentes.css">
+  <script type="module" src="web/app.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <a class="marca" href="#motor" aria-label="CodeAudit Pro, ir a la auditoría">
+      <img src="assets/img/logo.svg" alt="" width="30" height="30">
+      <span><b>CodeAudit Pro</b><small>versión 12</small></span>
+    </a>
+    <nav class="navegacion" aria-label="Secciones">
+      <a href="#motor" data-vista="motor">Motor autónomo</a>
+      <a href="#prompts" data-vista="prompts">Prompts preparados</a>
+      <a href="#api" data-vista="api">Híbrida con IA</a>
+      <span class="separador" aria-hidden="true"></span>
+      <a href="#catalogo" data-vista="catalogo">Catálogo de reglas</a>
+      <a href="#metodo" data-vista="metodo">Cómo funciona</a>
+    </nav>
+    <div class="estado-motor" role="status">
+      <span class="led" id="led"></span>
+      <span id="estadoTexto">Cargando motor</span>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section class="portada" id="portada">
+      <canvas id="fondoPortada" aria-hidden="true"></canvas>
+      <div class="portada-texto">
+        <h1>Audita tu código antes de confiar en él</h1>
+        <p>Tres preguntas, con evidencia línea por línea: ¿hay indicios de que lo generó una IA?, ¿qué errores tiene?, ¿qué malas prácticas arrastra? Y una versión optimizada que se vuelve a analizar antes de ofrecértela.</p>
+        <p class="portada-nota">Java, Python, JavaScript, TypeScript, C, C++ y C#. El análisis ocurre en tu navegador y nunca ejecuta tu programa.</p>
+      </div>
+      <div class="consola" aria-label="Registro de arranque del motor">
+        <div class="consola-barra"><i></i><i></i><i></i><span>arranque del motor</span></div>
+        <ol id="registro" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <div class="banco" id="banco">
+      <section class="panel panel-editor" aria-label="Código fuente">
+        <div class="herramientas">
+          <label class="boton boton-suave" for="subir">Abrir archivos o ZIP
+            <input type="file" id="subir" multiple accept=".py,.pyw,.java,.js,.jsx,.mjs,.cjs,.ts,.tsx,.c,.cpp,.cc,.cxx,.h,.hpp,.cs,.zip">
+          </label>
+          <label class="campo-linea">Ejemplo
+            <select id="ejemplos"><option value="">Elegir…</option></select>
+          </label>
+          <label class="campo-linea">Lenguaje
+            <select id="lenguaje">
+              <option value="">Detectar</option>
+              <option value="java">Java</option>
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="tsx">TSX</option>
+              <option value="cpp">C / C++</option>
+              <option value="csharp">C#</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="pestanas-archivo" id="pestanasArchivo" role="tablist" aria-label="Archivos abiertos" hidden></div>
+
+        <div class="editor" id="editor">
+          <div class="editor-numeros" id="numeros" aria-hidden="true"></div>
+          <div class="editor-lienzo">
+            <pre class="editor-color" aria-hidden="true"><code id="coloreado"></code></pre>
+            <textarea id="codigo" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"
+              aria-label="Código fuente a auditar"
+              placeholder="Pega aquí tu código, abre un archivo o elige un ejemplo."></textarea>
+          </div>
+          <div class="haz" id="haz" aria-hidden="true"></div>
+        </div>
+
+        <div class="barra-editor">
+          <span id="contador">0 líneas</span>
+          <span id="cursor">Línea 1, columna 1</span>
+          <span id="modoLocal">En tu navegador</span>
+        </div>
+
+        <details class="contexto">
+          <summary>Contexto del proyecto <small>cambia cómo se interpretan los hallazgos</small></summary>
+          <div class="contexto-campos">
+            <label>Tipo de proyecto
+              <select id="tipoProyecto">
+                <option value="general">General</option>
+                <option value="backend">API o backend</option>
+                <option value="frontend">Interfaz o frontend</option>
+                <option value="script">Script o línea de comandos</option>
+                <option value="biblioteca">Biblioteca</option>
+                <option value="prototipo">Prototipo</option>
+                <option value="educativo">Ejercicio de aprendizaje</option>
+              </select>
+            </label>
+            <label>Exigencia
+              <select id="enfoque">
+                <option value="equilibrado">Equilibrada</option>
+                <option value="estricto">Estricta: límites de diseño más bajos</option>
+                <option value="pragmatico">Pragmática: oculta prácticas de severidad baja</option>
+              </select>
+            </label>
+            <label class="ancho">Criterios propios (se envían solo a los prompts y a la IA)
+              <textarea id="criterios" rows="2" maxlength="900" placeholder="Ejemplo: es una herramienta de consola; los mensajes en pantalla son intencionales."></textarea>
+            </label>
+          </div>
+        </details>
+
+        <div class="acciones">
+          <button class="boton boton-principal" id="analizar" disabled>Preparando motor…</button>
+          <kbd>Ctrl + Enter</kbd>
+          <span class="espacio"></span>
+          <button class="boton boton-suave" id="deshacer" disabled>Deshacer cambio</button>
+          <button class="boton boton-suave" id="limpiar">Limpiar</button>
+        </div>
+        <p class="aviso-error" id="error" role="alert" hidden></p>
+      </section>
+
+      <section class="panel panel-resultados" aria-label="Diagnóstico">
+        <div class="vista" data-panel="motor">
+          <div id="vacio" class="vacio">
+            <h2>El diagnóstico aparecerá aquí</h2>
+            <ol class="vacio-pasos">
+              <li class="c-ia"><b>Autoría con IA</b><span>Rastros directos, estilo del código y un clasificador estadístico, con la explicación alternativa de cada señal.</span></li>
+              <li class="c-error"><b>Errores y seguridad</b><span>Reglas sobre el árbol sintáctico: nulos, límites, recursos, inyección y más, con la línea exacta.</span></li>
+              <li class="c-practica"><b>Malas prácticas</b><span>Complejidad, acoplamiento, duplicación y legibilidad, con el motivo y cuándo no es un defecto.</span></li>
+              <li class="c-optimo"><b>Código optimizado</b><span>Correcciones que se vuelven a analizar; tú decides cuáles aplicar.</span></li>
+            </ol>
+          </div>
+          <div id="informe" hidden></div>
+        </div>
+        <div class="vista" data-panel="prompts" hidden></div>
+        <div class="vista" data-panel="api" hidden></div>
+      </section>
+    </div>
+
+    <section class="pagina" id="paginaCatalogo" hidden></section>
+    <section class="pagina" id="paginaMetodo" hidden></section>
+  </main>
+
+  <dialog id="dialogo">
+    <h2 id="dialogoTitulo"></h2>
+    <div id="dialogoCuerpo"></div>
+    <div class="dialogo-acciones">
+      <button class="boton boton-suave" id="dialogoCancelar">Cancelar</button>
+      <button class="boton boton-principal" id="dialogoAceptar">Aplicar</button>
+    </div>
+  </dialog>
+  <div class="tostada" id="tostada" role="status" hidden></div>
+  <noscript><p class="sin-js">CodeAudit Pro necesita JavaScript. También puede usarse desde la consola con auditar.py.</p></noscript>
+</body>
+</html>
